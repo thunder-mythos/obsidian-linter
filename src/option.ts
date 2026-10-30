@@ -372,6 +372,7 @@ export function createListManagementPage<T>(opts: {
       const [moved] = opts.values.splice(oldIndex, 1);
       opts.values.splice(newIndex, 0, moved);
       await opts.plugin.saveSettings();
+      opts.plugin.settingsTab.update();
     },
     items: opts.values.map((entry): SettingDefinition<LinterSettingsKeys> => {
       const base = {
@@ -388,6 +389,9 @@ export function createListManagementPage<T>(opts: {
           if (opts.itemIsDisabled && opts.itemIsDisabled(entry)) {
             setting.nameEl.addClass('disabled-list-entry');
             setting.descEl.addClass('disabled-list-entry');
+          } else {
+            setting.nameEl.removeClass('disabled-list-entry');
+            setting.descEl.removeClass('disabled-list-entry');
           }
           setting.addExtraButton((cb) => cb
             .setIcon('lucide-pencil')
